@@ -6,7 +6,6 @@ Free gift calendar of 27 good days from EKOLiTiKA (Skopje, North Macedonia). Dow
 
 ## Structure
 - `index.html`: the whole site (HTML + CSS + vanilla JS, no build step)
-- `assets/`: logo files (light + dark) and `og-image.png`
 - `downloads/`: the six calendar files (.ics / .csv)
 
 ## Publish on GitHub Pages
