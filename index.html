@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics 4 (G-EM5CEKEY08) · Consent Mode: no analytics cookies until the visitor taps "Okay" -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EM5CEKEY08"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', wait_for_update:500});
+  try{ if(localStorage.getItem('ek_consent')==='yes'){ gtag('consent','update',{analytics_storage:'granted'}); } }catch(e){}
+  gtag('js', new Date());
+  gtag('config', 'G-EM5CEKEY08');
+</script>
 <title>EKOLiTiKA's GOOD DAYS™ 2027 · A gift calendar</title>
 <meta name="description" content="A free gift from EKOLiTiKA: 27 good days for 2027, with a story behind each one. Download it for Google Calendar, Apple/Outlook or Notion in English or Macedonian. No guilt. Just good days.">
 <meta name="theme-color" content="#1F3A2E">
@@ -522,17 +532,9 @@ const CONFIG={GA_ID:'G-EM5CEKEY08',DL_PATH:'downloads/'};
 /* ANALYTICS (Google Analytics 4), consent-first.
    gtag.js is only loaded after the visitor taps "Okay". Declined = nothing is sent.
    Download counting: event "calendar_download" with params calendar_type, language, file_name. */
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-function loadGA(){
-  if(window.__gaLoaded)return; window.__gaLoaded=true;
-  const s=document.createElement('script'); s.async=true;
-  s.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA_ID;
-  document.head.appendChild(s);
-  gtag('js',new Date()); gtag('config',CONFIG.GA_ID);
-}
+function loadGA(){ gtag('consent','update',{analytics_storage:'granted'}); }
 function consent(){try{return localStorage.getItem('ek_consent');}catch(e){return null;}}
-function track(name,params){ if(consent()==='yes'&&window.__gaLoaded) gtag('event',name,params||{}); }
+function track(name,params){ gtag('event',name,params||{}); }
 
 /* =========================================================
    DATA: 27 days (EN, MK). verify:true = team must confirm date before publishing
@@ -577,7 +579,7 @@ en:{
  f1:"EKOLiTiKA is a volunteer-run non-profit from Skopje, North Macedonia, helping people live more sustainably, one gentle idea at a time.",
  f2:"Free to use. Free to share. Made with care by the EKOLiTiKA team.",
  f3:"© 2026 EKOLiTiKA · GOOD DAYS™ is an EKOLiTiKA gift. Dates marked “to confirm” can shift by a day depending on the source. We count downloads, not people.",
- cMsg:"We'd love to count how many calendars get downloaded. Is simple analytics okay?", cYes:"Okay", cNo:"No thanks",
+ cMsg:"We count calendar downloads with simple analytics. Is it okay to use a small cookie for that?", cYes:"Okay", cNo:"No thanks",
  banner:"Happy New Year! You came from one of our partners' New Year's cards. Your free GOOD DAYS™ 2027 calendar is right below.",
  bannerNamed:"Happy New Year, from {p}'s card to you! Your free GOOD DAYS™ 2027 calendar is right below.", bannerClose:"Dismiss",
  months:["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -611,7 +613,7 @@ mk:{
  f1:"ЕКОЛИТИКА е волонтерска непрофитна организација од Скопје, Северна Македонија, која помага луѓето да живеат поодржливо, една нежна идеја по една.",
  f2:"Бесплатно за користење. Бесплатно за споделување. Направено со љубов од тимот на ЕКОЛИТИКА.",
  f3:"© 2026 ЕКОЛИТИКА · Добрите денови™ се подарок од ЕКОЛИТИКА. Датумите означени „за потврда“ може да се разликуваат за еден ден според изворот. Броиме преземања, не луѓе.",
- cMsg:"Би сакале да броиме колку календари се преземени. Дали е во ред едноставна статистика?", cYes:"Во ред", cNo:"Не, фала",
+ cMsg:"Броиме колку календари се преземени со едноставна статистика. Дали е во ред да користиме колаче (cookie) за тоа?", cYes:"Во ред", cNo:"Не, фала",
  banner:"Среќна нова година! Дојде преку новогодишна честитка од наш партнер. Твојот бесплатен календар Добрите денови™ 2027 е веднаш подолу.",
  bannerNamed:"Среќна нова година од честитката на {p}! Твојот бесплатен календар Добрите денови™ 2027 е веднаш подолу.", bannerClose:"Затвори",
  months:["јануари","февруари","март","април","мај","јуни","јули","август","септември","октомври","ноември","декември"],
